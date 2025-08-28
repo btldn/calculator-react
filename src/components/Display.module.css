@@ -1,0 +1,6 @@
+.calc__display {
+    max-width: 255px;
+    padding: 20px;
+    border: 1px solid black;
+    margin-bottom: 15px;
+}
