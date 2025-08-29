@@ -1,4 +1,18 @@
 .calc__buttonNumber {
-    width: 75px;
-    height: 75px;
+    cursor: pointer;
+    font-size: 20px;
 }
+
+.calc__buttonEqual {
+    color: white;
+    font-weight: bold;
+    background-color: rgb(0, 114, 9);
+    font-size: 20px;
+}
+
+.calc__buttonOperator {
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+

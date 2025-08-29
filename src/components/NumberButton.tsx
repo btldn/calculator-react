@@ -1,8 +1,8 @@
 import styles from './Button.module.css'
 
 type ButtonProps = {
-    name: number;
-    addValue: (name: number) => void;
+    name: number | string;
+    addValue: (name: number | string) => void;
 }
 
 function NumberButton(props: ButtonProps) {

@@ -9,7 +9,7 @@ function OperatorButton(props: ButtonProps) {
     return (
         <button 
             type='button' 
-            className={styles.calc__buttonNumber} 
+            className={styles.calc__buttonOperator} 
             onClick={() => props.addOperator(props.name)}>
             <span>{props.name}</span>
         </button>

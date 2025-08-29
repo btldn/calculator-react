@@ -9,7 +9,7 @@ function EqualButton(props: ButtonProps) {
     return (
         <button 
             type='button' 
-            className={styles.calc__buttonNumber} 
+            className={styles.calc__buttonEqual} 
             onClick={() => props.calculate(props.name)}>
             <span>{props.name}</span>
         </button>

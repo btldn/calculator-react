@@ -13,7 +13,7 @@ function App() {
   const [currentValue, setCurrentValue] = useState('')
   const [operands, setOperands] = useState<number[]>([])
   const [operator, setOperator] = useState<null | string>(null);
-
+  const [isEqual, setEqual] = useState<boolean>(false)
 
   function addValue(value: string | number) {
     let newCurrentValue = value
@@ -22,58 +22,89 @@ function App() {
 
   function addOperator(label: string) {
     setOperands([...operands, +currentValue])
-    console.log(operands)
     setCurrentValue('')
     setOperator(label)
-    console.log(label)
+    setEqual(false)
+
+    if (operands.length > 2) {
+      const nextOperands = [...operands, +currentValue]
+      setCurrentValue(String(calc(nextOperands)))
+    }
+  }
+
+  function cleanCalculator() {
+    setCurrentValue('')
+    setOperands([])
+    setOperator(null)
+    setEqual(false)
+  }
+
+  function changeSign() {
+    setCurrentValue(String(-1 * Number(currentValue)))
   }
 
   function calculateExpression() {
     const nextOperands = [...operands, +currentValue]
 
+    setOperands([])
+    setCurrentValue(String(calc(nextOperands)))
+    console.log(operands)
+    setEqual(true)
+  }
+
+  function calc(operands: number[]) {
     let total = 0
 
     switch (operator) {
       case '+':
-        total = nextOperands.reduce((result, n) => result + n, 0)
+        total = operands.reduce((result, n) => result + n, 0)
         break;
       case '-':
-        total = nextOperands.reduce((result, n) => result - n)
+        total = operands.reduce((result, n) => result - n)
         break
       case '/':
-        total = nextOperands.reduce((result, n) => result / n)
+        total = operands.reduce((result, n) => result / n)
         break
       case '*':
-        total = nextOperands.reduce((result, n) => result * n)
+        total = operands.reduce((result, n) => result * n)
         break
     }
 
-    setCurrentValue(String(total))
-
+    return total
   }
 
   return (
     <div className="calc__wrapper">
-      <Display label={currentValue} />
+      <Display
+        label={currentValue}
+        operator={operator}
+        prevNumber={operands[0]}
+        isEqual={isEqual}
+      />
       <div className="calc__keypad">
+        <div className="calc__keypadOperators">
+          <OperatorButton name='+/-' addOperator={changeSign} />
+          <OperatorButton name='+' addOperator={addOperator} />
+          <OperatorButton name='-' addOperator={addOperator} />
+          <OperatorButton name='/' addOperator={addOperator} />
+          <OperatorButton name='*' addOperator={addOperator} />
+          <OperatorButton name='C' addOperator={cleanCalculator} />
+        </div>
+        <div className="calc__keypadOperands">
+          <NumberButton name={1} addValue={addValue} />
+          <NumberButton name={2} addValue={addValue} />
+          <NumberButton name={3} addValue={addValue} />
+          <NumberButton name={4} addValue={addValue} />
+          <NumberButton name={5} addValue={addValue} />
+          <NumberButton name={6} addValue={addValue} />
+          <NumberButton name={7} addValue={addValue} />
+          <NumberButton name={8} addValue={addValue} />
+          <NumberButton name={9} addValue={addValue} />
+          <NumberButton name={0} addValue={addValue} />
+          <NumberButton name='.' addValue={addValue} />
+          <EqualButton name='=' calculate={calculateExpression} />
+        </div>
 
-        <OperatorButton name='+' addOperator={addOperator} />
-        <OperatorButton name='-' addOperator={addOperator} />
-        <OperatorButton name='/' addOperator={addOperator} />
-        <OperatorButton name='*' addOperator={addOperator} />
-
-        <NumberButton name={1} addValue={addValue} />
-        <NumberButton name={2} addValue={addValue} />
-        <NumberButton name={3} addValue={addValue} />
-        <NumberButton name={4} addValue={addValue} />
-        <NumberButton name={5} addValue={addValue} />
-        <NumberButton name={6} addValue={addValue} />
-        <NumberButton name={7} addValue={addValue} />
-        <NumberButton name={8} addValue={addValue} />
-        <NumberButton name={9} addValue={addValue} />
-        <NumberButton name={0} addValue={addValue} />
-
-        <EqualButton name='=' calculate={calculateExpression} />
       </div>
     </div>
   )

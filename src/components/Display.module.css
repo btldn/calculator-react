@@ -1,6 +1,18 @@
 .calc__display {
+    position: relative;
     max-width: 255px;
     padding: 20px;
     border: 1px solid black;
     margin-bottom: 15px;
+    height: 60px;
+}
+
+.calc__operator {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.calc__operator__hidden {
+    display: none;
 }
