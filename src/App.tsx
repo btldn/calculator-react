@@ -17,8 +17,22 @@ function App() {
 
   function addValue(value: string | number) {
     let newCurrentValue = value
-    setCurrentValue(`${currentValue}${newCurrentValue}`)
+    console.log(isEqual)
+    if (isEqual) {
+      setEqual(false)
+      setOperator(null) // очищаем оператор
+      setCurrentValue(String(value))
+    } else {
+      setCurrentValue(`${currentValue}${newCurrentValue}`)
+    }
   }
+
+  const getFontSizeClass = () => {
+    if (currentValue.length > 12) return 'xxsmall';
+    if (currentValue.length > 9) return 'xsmall';
+    if (currentValue.length > 6) return 'small';
+    return '';
+  };
 
   function addOperator(label: string) {
     setOperands([...operands, +currentValue])
@@ -73,6 +87,8 @@ function App() {
     return total
   }
 
+  
+
   return (
     <div className="calc__wrapper">
       <Display
@@ -80,6 +96,7 @@ function App() {
         operator={operator}
         prevNumber={operands[0]}
         isEqual={isEqual}
+        isOverflow={getFontSizeClass()}
       />
       <div className="calc__keypad">
         <div className="calc__keypadOperators">

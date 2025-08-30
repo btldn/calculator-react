@@ -1,18 +1,39 @@
 .calc__buttonNumber {
-    cursor: pointer;
-    font-size: 20px;
+  cursor: pointer;
+  font-size: 30px;
+  border: black 3px solid;
+  box-shadow: 3px 3px black;
+}
+
+.calc__buttonNumber:active {
+  position: relative;
+  left: 2px;
+  top: 2px;
 }
 
 .calc__buttonEqual {
-    color: white;
-    font-weight: bold;
-    background-color: rgb(0, 114, 9);
-    font-size: 20px;
+  color: white;
+  font-weight: bold;
+  background-color: rgb(36, 36, 36);
+  font-size: 20px;
+  cursor: pointer;
+  font-size: 30px;
+  border: black 3px solid;
+  box-shadow: 3px 3px black;
 }
 
 .calc__buttonOperator {
   width: 35px;
   height: 35px;
   cursor: pointer;
+  box-shadow: 3px 3px black;
+  border: black 3px solid;
+  background-color: rgb(36, 36, 36);
+  color: white;
 }
+
+.calc__buttonOperator:last-of-type {
+  font-size: 20px;
+}
+
 

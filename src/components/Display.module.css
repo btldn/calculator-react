@@ -1,18 +1,45 @@
 .calc__display {
+    display: flex;
     position: relative;
     max-width: 255px;
-    padding: 20px;
+    padding: 15px;
     border: 1px solid black;
     margin-bottom: 15px;
-    height: 60px;
+    font-size: 30px;
+    border: black 3px solid;
+    box-shadow: 3px 3px black;
+    min-height: 70px; 
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.calc__displayText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    transition: font-size 0.2s ease;
 }
 
 .calc__operator {
     position: absolute;
-    top: 15px;
+    top: 5px;
     right: 15px;
+    font-size: 12px;
 }
 
 .calc__operator__hidden {
     display: none;
+}
+
+.small {
+  font-size: 1.5rem;
+}
+
+.xsmall {
+  font-size: 1.2rem;
+}
+
+.xxsmall {
+  font-size: 0.9rem;
 }
